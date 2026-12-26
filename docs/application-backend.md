@@ -2,6 +2,8 @@
 
 The application backend is the server-side story stack. The iPhone app calls this service for every story read and write.
 
+The service is built with Node.js, TypeScript, and Fastify. The route list lives in [API index](api.md). The recommended stack lives in [Backend stack](backend-stack.md).
+
 ## Responsibilities
 
 The application backend:
@@ -49,4 +51,6 @@ A check may run when the writer asks for it. A check may also run after a scene 
 
 Supabase Auth answers who the writer is. Postgres stores the records. The application backend applies story rules between those two and the iPhone app.
 
-The application backend is a separate service. It can grow the graph, loading, and coherence products without placing that logic in the iPhone app.
+Database files live in `backend/db`. Tables and indexes are tracked in [Database](database.md).
+
+The application backend is a separate service. It can grow the graph, loading, and coherence products while the iPhone app remains a client of these routes.

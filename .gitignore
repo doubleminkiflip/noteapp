@@ -24,9 +24,9 @@ coverage/
 __pycache__/
 *.pyc
 
-# Supabase local
-supabase/.temp/
-supabase/.branches/
+# Database local files
+backend/db/.temp/
+backend/db/.branches/
 
 # macOS
 .DS_Store

@@ -24,12 +24,17 @@ These rules govern design and implementation of Sam [App].
 ## Server rules
 
 1. The application backend owns story identity, storage, links, loading, and coherence.
-2. Supabase Auth owns account sign-in and sessions.
-3. Postgres owns durable records, including account metadata and story data.
-4. The application backend verifies the session on each story request.
-5. The application backend assigns stable identifiers for accepted records.
-6. Each write that changes the story graph records enough history for a later check to know what changed.
-7. Coherence checks read a story snapshot and write flags. The same snapshot must produce the same flags in the first version.
+2. The backend stack is Node.js, TypeScript, Fastify, Postgres, and Supabase Auth.
+3. Supabase Auth owns account sign-in and sessions.
+4. Postgres owns durable records, including account metadata and story data.
+5. Database files live in `backend/db`.
+6. The application backend verifies the session on each story request.
+7. The application backend assigns stable identifiers for accepted records.
+8. Each write that changes the story graph records enough history for a later check to know what changed.
+9. Coherence checks read a story snapshot and write flags. The same snapshot must produce the same flags in the first version.
+10. A route is added to `docs/api.md` before it is built.
+11. An index is added to `docs/database.md` before it is migrated.
+12. The first code build is the minimal backend: health, account, stories, and notes.
 
 ## Data rules
 
@@ -54,3 +59,5 @@ These rules govern design and implementation of Sam [App].
 2. New documents expand the current scope of the writing application.
 3. The root README remains the product entry point and points to this folder.
 4. Plain English is required in project documents. Use full words. Keep sentences direct.
+5. Backend work starts from `docs/backend-stack.md`, `docs/api.md`, and `docs/database.md`.
+6. The API index remains the list of routes and their status.

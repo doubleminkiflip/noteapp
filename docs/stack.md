@@ -12,15 +12,20 @@ The first client target is iPhone. Other Apple platforms and Android sit outside
 
 ## Server
 
+- Runtime: Node.js
+- Language: TypeScript
+- HTTP service: Fastify
 - Application backend: the full story stack
 - Supabase Auth: accounts and sessions
 - Postgres: durable database
 
-The application backend is a separate service from the iPhone app. Story logic, coherence, and loading rules live in that service.
+The application backend is a separate service from the iPhone app. Story logic, coherence, and loading rules live in that service. The full backend recommendation lives in [Backend stack](backend-stack.md).
 
 ## Database
 
 Postgres is the system of record. Tables hold account metadata and story records. The application backend is the only writer of story tables from the product path. The iPhone app reaches those tables through the application backend.
+
+Database files live in `backend/db`. Tables and indexes are tracked in [Database](database.md). Routes are tracked in [API index](api.md).
 
 ## Accounts
 
@@ -42,7 +47,7 @@ Supabase Auth stores sign-in identity. Postgres stores account metadata and the 
 docs/                 engineering documents
 ios/                  iPhone application
 backend/              application backend
-supabase/             account and database project files
+backend/db/           Postgres schema, migrations, and indexes
 ```
 
-Implementation files will fill `ios/`, `backend/`, and `supabase/` in the order given in [Implementation order](implementation.md).
+Documentation of the backend comes first. Implementation then fills `backend/` and `backend/db/` before `ios/`, in the order given in [Implementation order](implementation.md).

@@ -1,0 +1,37 @@
+---
+description: Sam App stack, scope, and engineering rules
+alwaysApply: true
+---
+
+# Sam App
+
+Sam App is an iPhone writing application for short stories and large stories. The iPhone app is a Swift client. Stored work lives on the server.
+
+## Stack
+
+- iPhone Swift client in `ios/`
+- Application backend in `backend/`: Node.js, TypeScript, Fastify
+- Database files in `backend/db/`: Postgres migrations and indexes
+- Supabase Auth for accounts and sessions
+- Engineering documents in `docs/`
+
+## Build order
+
+- Document the backend stack, API index, and database indexes first
+- Build the minimal backend before the iPhone screens
+- First backend slice: health, account, stories, and notes
+- Add a route to `docs/api.md` before building it
+- Add an index to `docs/database.md` before adding it to a migration
+
+## Required behavior
+
+- Load stored records from the server when a screen needs them
+- Keep account metadata and accepted story records on the server
+- Keep coherence checks and plot hole flags on the application backend
+- Show flags to the writer and leave story changes to the writer
+- Scale one project from a few notes to a world with the same record types
+- Stay inside the writing application scope
+
+## Documents
+
+Follow `README.md`, `docs/README.md`, `docs/backend-stack.md`, `docs/api.md`, `docs/database.md`, and `docs/rules.md` before adding structure or behavior.

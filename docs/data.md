@@ -75,7 +75,7 @@ A relational Postgres schema is sufficient for the first version:
 - Flags
 - Change history for graph writes
 
-The graph service hides table layout from the iPhone app.
+The graph service hides table layout from the iPhone app. Table names, first slice columns, and indexes are tracked in [Database](database.md). Schema files live in `backend/db`.
 
 ## Scaling of loads
 

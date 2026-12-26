@@ -6,7 +6,7 @@ The application is a book keeper and a brainstorming space. Notes are the first 
 
 The iPhone app is the client. Accounts, account metadata, and accepted story records live on the server. The iPhone app loads those records from the server when a screen needs them.
 
-Engineering documents live in [docs/](docs/README.md). The rules for the system live in [docs/rules.md](docs/rules.md).
+Engineering documents live in [docs/](docs/README.md). The rules for the system live in [docs/rules.md](docs/rules.md). The backend is documented first in [docs/backend-stack.md](docs/backend-stack.md), [docs/api.md](docs/api.md), and [docs/database.md](docs/database.md).
 
 ## Purpose
 
@@ -41,11 +41,11 @@ The first client is iPhone only.
 | Part | Role |
 | --- | --- |
 | iPhone app | Swift client for capture, outline, writing, and flags |
-| Application backend | Story services, loading, writes, and coherence |
+| Application backend | Node.js, TypeScript, and Fastify for story services, loading, writes, and coherence |
 | Supabase Auth | Accounts and sessions |
-| Postgres | Account metadata and durable story records |
+| Postgres | Account metadata and durable story records, stored with the backend in `backend/db` |
 
-See [docs/stack.md](docs/stack.md) and [docs/architecture.md](docs/architecture.md).
+See [docs/backend-stack.md](docs/backend-stack.md), [docs/stack.md](docs/stack.md), and [docs/architecture.md](docs/architecture.md).
 
 ## System principles
 
@@ -74,17 +74,20 @@ See [docs/stack.md](docs/stack.md) and [docs/architecture.md](docs/architecture.
 | Document | Contents |
 | --- | --- |
 | [docs/README.md](docs/README.md) | Documentation index |
+| [docs/backend-stack.md](docs/backend-stack.md) | Recommended backend stack and first backend system |
+| [docs/api.md](docs/api.md) | API route index |
+| [docs/database.md](docs/database.md) | Tables and indexes |
 | [docs/architecture.md](docs/architecture.md) | System parts, request path, and loading |
-| [docs/stack.md](docs/stack.md) | iPhone, application backend, Supabase, and Postgres |
+| [docs/stack.md](docs/stack.md) | Full product stack |
 | [docs/rules.md](docs/rules.md) | Product, client, server, data, and coherence rules |
 | [docs/ios-client.md](docs/ios-client.md) | iPhone screens, flow, and loading |
 | [docs/application-backend.md](docs/application-backend.md) | Server services and request rules |
-| [docs/data.md](docs/data.md) | Accounts, records, links, and loads |
+| [docs/data.md](docs/data.md) | Accounts and record meanings |
 | [docs/coherence.md](docs/coherence.md) | Plot hole checks and flags |
 | [docs/implementation.md](docs/implementation.md) | Build order and first usable slice |
 
-Repository folders for later code:
+Repository folders:
 
 - `ios/` iPhone application
 - `backend/` application backend
-- `supabase/` account and database project files
+- `backend/db/` Postgres schema, migrations, and indexes
